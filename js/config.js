@@ -5,7 +5,7 @@
 
 window.ACADEMY_CONFIG = {
   // Replace the placeholder string below with your deployed Apps Script URL:
-  APPS_SCRIPT_URL: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzg62qdixR-bEMmpUdf9WGmxAWVnYLMNBmt-BN3NRlVvRf7t7KAx2B_QLEpWv7r2sw7/exec",
 
   APP_TITLE: "WebDev Academy",
   PASSING_QUIZ_PERCENT: 75,
