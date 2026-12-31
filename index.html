@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebDev Academy — Full HTML, CSS &amp; JavaScript Interactive Platform</title>
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. STRICT AUTHENTICATION PORTAL (NO GUEST ACCESS TO LESSONS)
+       ===================================================================== -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-hero">
+      <div class="brand-badge" style="margin-bottom: 2rem;">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span>WebDev Academy</span>
+      </div>
+      <span class="hero-tag">Full-Stack Frontend Curriculum</span>
+      <h1 class="hero-title">Master HTML5, CSS3 &amp; Modern JavaScript by Building Real Code.</h1>
+      <p class="hero-lead">
+        25 interactive modules, split-screen live IDE, virtual console, automated code validation,
+        visual CSS layout sandboxes, and cloud-synced progress across all your devices.
+      </p>
+      <div class="hero-feature-grid">
+        <div class="hero-feature-card">
+          <h4>Track 1: HTML5 Foundations</h4>
+          <p>Document anatomy, semantic architecture, accessible tables &amp; validated forms.</p>
+        </div>
+        <div class="hero-feature-card">
+          <h4>Track 2: CSS3 &amp; Modern Layouts</h4>
+          <p>:root variables, Box Model, Flexbox, CSS Grid, responsive queries &amp; animations.</p>
+        </div>
+        <div class="hero-feature-card">
+          <h4>Track 3: JavaScript &amp; The DOM</h4>
+          <p>ES6+ logic, arrays/objects, DOM manipulation, events, localStorage &amp; fetch APIs.</p>
+        </div>
+        <div class="hero-feature-card">
+          <h4>Track 4: Capstones &amp; Going Live</h4>
+          <p>Interactive apps, VS Code + DevTools workflow &amp; publishing live websites.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel-wrap">
+      <div class="auth-card">
+        <div id="api-setup-banner" class="alert alert-info hidden">
+          <strong>Backend Not Connected Yet:</strong> Open <code>js/config.js</code> and paste your Google Apps Script Web App URL.
+        </div>
+
+        <div id="auth-tabs-bar" class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Log In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <!-- LOG IN FORM -->
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-identifier">Email or Username</label>
+            <input id="login-identifier" class="form-input" type="text" autocomplete="username" placeholder="you@example.com or username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input id="login-password" class="form-input" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </div>
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-block">Sign In to Academy</button>
+          <div style="display:flex; justify-content:space-between; margin-top:0.9rem;">
+            <button type="button" id="goto-forgot-btn" class="btn btn-ghost btn-sm">Forgot Password?</button>
+            <button type="button" id="goto-otp-btn" class="btn btn-ghost btn-sm">Have an OTP Code?</button>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input id="reg-email" class="form-input" type="email" autocomplete="email" placeholder="student@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-username">Username</label>
+            <input id="reg-username" class="form-input" type="text" autocomplete="username" placeholder="3-24 letters, numbers, or _" minlength="3" maxlength="24" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Create Password</label>
+            <input id="reg-password" class="form-input" type="password" autocomplete="new-password" placeholder="Min 8 chars, upper, lower &amp; number" minlength="8" required />
+            <p class="form-hint">Must be at least 8 characters with uppercase, lowercase, and a number or symbol.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <input id="reg-confirm" class="form-input" type="password" autocomplete="new-password" placeholder="Re-enter password" required />
+          </div>
+          <button id="reg-submit-btn" type="submit" class="btn btn-primary btn-block">Register &amp; Save Progress</button>
+        </form>
+
+        <!-- EMAIL OTP VERIFICATION FORM -->
+        <form id="otp-form" class="hidden">
+          <h3 style="margin-bottom:0.4rem;">Verify Your Email</h3>
+          <p class="form-hint" style="margin-bottom:1rem;">Enter the 6-digit verification code sent to your email address.</p>
+          <div class="form-group">
+            <label class="form-label" for="otp-email">Email Address</label>
+            <input id="otp-email" class="form-input" type="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="otp-code">6-Digit Verification Code</label>
+            <input id="otp-code" class="form-input" type="text" maxlength="6" placeholder="123456" required />
+          </div>
+          <button id="otp-submit-btn" type="submit" class="btn btn-primary btn-block">Verify &amp; Activate Account</button>
+          <div style="display:flex; justify-content:space-between; margin-top:0.85rem;">
+            <button type="button" id="resend-otp-btn" class="btn btn-ghost btn-sm">Resend Code</button>
+            <button type="button" class="btn btn-ghost btn-sm back-to-login-btn">Back to Login</button>
+          </div>
+        </form>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <form id="forgot-form" class="hidden">
+          <h3 style="margin-bottom:0.4rem;">Reset Your Password</h3>
+          <p class="form-hint" style="margin-bottom:1rem;">Request a 6-digit reset code via email, then set a new password.</p>
+          <div class="form-group">
+            <label class="form-label" for="reset-email">Account Email</label>
+            <div style="display:flex; gap:0.5rem;">
+              <input id="reset-email" class="form-input" type="email" placeholder="you@example.com" required />
+              <button type="button" id="send-reset-code-btn" class="btn btn-secondary">Send Code</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reset-code">6-Digit Reset Code</label>
+            <input id="reset-code" class="form-input" type="text" maxlength="6" placeholder="Enter code from email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reset-new-password">New Password</label>
+            <input id="reset-new-password" class="form-input" type="password" minlength="8" placeholder="Min 8 chars, upper, lower &amp; number" required />
+          </div>
+          <button id="reset-submit-btn" type="submit" class="btn btn-primary btn-block">Update Password</button>
+          <div style="margin-top:0.85rem; text-align:right;">
+            <button type="button" class="btn btn-ghost btn-sm back-to-login-btn">Back to Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. AUTHENTICATED LEARNING & ADMIN WORKSPACE
+       ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="toggle-sidebar-btn" type="button" class="btn btn-secondary btn-sm" title="Toggle Curriculum Sidebar">&#9776; Curriculum</button>
+        <div class="brand-badge">
+          <span class="brand-icon">&lt;/&gt;</span>
+          <span class="topbar-hide-sm">WebDev Academy</span>
+        </div>
+        <span id="sync-indicator" class="pill-badge topbar-hide-sm">Synced</span>
+      </div>
+
+      <div class="topbar-right">
+        <span id="user-xp-badge" class="pill-badge xp-pill">0 XP &bull; Lv 1</span>
+        <button id="open-cheatsheet-btn" type="button" class="btn btn-secondary btn-sm">Cheat Sheet</button>
+        <button id="open-cert-btn" type="button" class="btn btn-secondary btn-sm topbar-hide-sm">Certificate</button>
+        <button id="toggle-admin-btn" type="button" class="btn btn-primary btn-sm hidden">Admin Dashboard</button>
+        <button id="theme-toggle-btn" type="button" class="btn btn-ghost btn-sm" title="Switch Dark/Light Theme">Theme</button>
+        <span id="current-user-pill" class="pill-badge topbar-hide-sm"></span>
+        <button id="logout-btn" type="button" class="btn btn-danger btn-sm">Log Out</button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="workspace-body">
+      <!-- Curriculum Sidebar -->
+      <aside id="curriculum-sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div style="display:flex; justify-content:space-between; font-size:var(--text-xs); font-weight:700; margin-bottom:0.4rem;">
+            <span>OVERALL MASTERY</span>
+            <span id="overall-progress-label">0 / 25 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="overall-progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div id="sidebar-tracks" class="sidebar-tracks"></div>
+      </aside>
+
+      <!-- Split Learning View (Lesson + Live IDE) -->
+      <main id="learning-view" class="learning-split">
+        <!-- Left: Lesson Explanation, Visual Sandbox & Lab Tasks -->
+        <section id="lesson-pane" class="lesson-pane">
+          <div class="lesson-meta-bar">
+            <span id="lesson-track-badge" class="pill-badge">Track</span>
+            <span id="lesson-xp-reward" class="pill-badge xp-pill">+100 XP</span>
+            <span id="lesson-status-badge" class="pill-badge">In Progress</span>
+          </div>
+          <h1 id="lesson-title" class="lesson-title">Loading curriculum...</h1>
+          <div id="lesson-body" class="lesson-content"></div>
+
+          <!-- Optional Visual CSS Sandbox Mount -->
+          <div id="visual-sandbox-mount"></div>
+
+          <!-- Common Pitfalls -->
+          <div id="lesson-pitfall" class="pitfall-box hidden">
+            <h4>Common Pitfall to Avoid</h4>
+            <p id="lesson-pitfall-text"></p>
+          </div>
+
+          <!-- Guided Coding Lab Checklist -->
+          <div class="lab-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <div>
+                <h3 style="font-size:var(--text-base);">Guided Coding Lab</h3>
+                <p id="lab-instructions" style="font-size:var(--text-sm); color:var(--text-secondary); margin-top:0.2rem;"></p>
+              </div>
+              <div style="display:flex; gap:0.45rem;">
+                <button id="show-hint-btn" type="button" class="btn btn-secondary btn-sm">Hint</button>
+                <button id="validate-code-btn" type="button" class="btn btn-success btn-sm">&#10003; Run &amp; Check Tasks</button>
+              </div>
+            </div>
+            <div id="lab-hint-box" class="alert alert-info hidden" style="margin-top:0.75rem; margin-bottom:0;"></div>
+            <ul id="lab-task-list" class="task-list"></ul>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.85rem;">
+              <button id="save-code-cloud-btn" type="button" class="btn btn-secondary btn-sm">Save Code to Cloud</button>
+              <button id="open-quiz-btn" type="button" class="btn btn-primary btn-sm">Take Module Mastery Quiz &rarr;</button>
+            </div>
+          </div>
+
+          <div class="lesson-nav-footer">
+            <button id="prev-lesson-btn" type="button" class="btn btn-secondary">&larr; Previous Lesson</button>
+            <button id="next-lesson-btn" type="button" class="btn btn-primary">Next Lesson &rarr;</button>
+          </div>
+        </section>
+
+        <!-- Right: Split-Screen Live HTML/CSS/JS Playground -->
+        <section class="ide-pane">
+          <div class="editor-section">
+            <div class="ide-toolbar">
+              <div class="file-tabs">
+                <button type="button" class="file-tab active" data-editor-tab="html">index.html</button>
+                <button type="button" class="file-tab" data-editor-tab="css">style.css</button>
+                <button type="button" class="file-tab" data-editor-tab="js">script.js</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <button id="reset-code-btn" type="button" class="btn btn-ghost btn-sm" style="color:#94a3b8;">Reset</button>
+                <button id="run-preview-btn" type="button" class="btn btn-primary btn-sm">&#9654; Run Code</button>
+              </div>
+            </div>
+            <div class="editor-body">
+              <div id="editor-gutter" class="line-gutter">1</div>
+              <textarea id="code-editor" class="code-textarea" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </div>
+
+          <div class="output-section">
+            <div class="preview-toolbar">
+              <span>Live Sandboxed Browser Preview</span>
+              <span id="autosave-timestamp">Draft autosaved locally</span>
+            </div>
+            <div class="preview-frame-wrap">
+              <!-- Strictly isolated sandbox WITHOUT allow-same-origin -->
+              <iframe id="preview-iframe" sandbox="allow-scripts" title="Live Student Code Preview"></iframe>
+            </div>
+            <div id="console-drawer" class="console-drawer">
+              <div class="console-header">
+                <span>Virtual Console (<span id="console-count">0</span>)</span>
+                <div style="display:flex; gap:0.4rem;">
+                  <button id="clear-console-btn" type="button" class="btn btn-ghost btn-sm" style="color:#94a3b8; padding:0.15rem 0.5rem;">Clear</button>
+                  <button id="toggle-console-btn" type="button" class="btn btn-ghost btn-sm" style="color:#94a3b8; padding:0.15rem 0.5rem;">Minimize</button>
+                </div>
+              </div>
+              <div id="console-logs" class="console-logs"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Full Admin Control Dashboard View -->
+      <main id="admin-view" class="admin-view hidden">
+        <div class="admin-container">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h1 style="font-size:var(--text-2xl); font-weight:800;">Admin Control Dashboard</h1>
+              <p style="color:var(--text-muted); font-size:var(--text-sm);">Monitor registered learners, inspect saved code &amp; quiz scores, verify accounts, and export gradebooks.</p>
+            </div>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button id="admin-security-btn" type="button" class="btn btn-secondary">My Admin Credentials</button>
+              <button id="admin-export-csv-btn" type="button" class="btn btn-secondary">Export CSV Gradebook</button>
+              <button id="admin-refresh-btn" type="button" class="btn btn-primary">Refresh Data</button>
+              <button id="admin-back-lessons-btn" type="button" class="btn btn-ghost">&larr; Back to Lessons</button>
+            </div>
+          </div>
+
+          <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+          <div class="table-card">
+            <div class="table-toolbar">
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; flex:1;">
+                <input id="admin-search-input" class="form-input" style="max-width:300px;" type="search" placeholder="Search username or email..." />
+                <select id="admin-status-filter" class="form-select" style="max-width:190px;">
+                  <option value="ALL">All Accounts</option>
+                  <option value="ACTIVE">Active Learners</option>
+                  <option value="PENDING_OTP">Pending Email OTP</option>
+                  <option value="SUSPENDED">Suspended</option>
+                  <option value="ADMIN">Admins Only</option>
+                </select>
+              </div>
+              <span id="admin-count-label" style="font-size:var(--text-xs); color:var(--text-muted);"></span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Learner</th>
+                    <th>Status / Role</th>
+                    <th>Joined</th>
+                    <th>Last Active</th>
+                    <th>XP</th>
+                    <th>Lessons Completed</th>
+                    <th>Quiz Avg</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. QUICK-REFERENCE CHEAT-SHEET DRAWER
+       ===================================================================== -->
+  <div id="cheatsheet-overlay" class="drawer-overlay hidden">
+    <aside class="reference-drawer">
+      <div class="modal-header">
+        <h3>HTML, CSS &amp; JS Quick Reference</h3>
+        <button id="close-cheatsheet-btn" type="button" class="btn btn-ghost btn-sm">&#10005; Close</button>
+      </div>
+      <div style="padding:0.85rem 1.25rem; border-bottom:1px solid var(--border-subtle);">
+        <input id="cheatsheet-search" class="form-input" type="search" placeholder="Filter tags, properties, or methods (e.g. flex, map, form)..." />
+      </div>
+      <div id="cheatsheet-list" class="modal-body"></div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       4. MODULE MASTERY QUIZ MODAL (SERVER-GRADED)
+       ===================================================================== -->
+  <div id="quiz-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="quiz-modal-title">Module Mastery Quiz</h3>
+        <button id="close-quiz-btn" type="button" class="btn btn-ghost btn-sm">&#10005;</button>
+      </div>
+      <div id="quiz-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="submit-quiz-btn" type="button" class="btn btn-primary">Submit Answers for Grading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. COMPLETION CERTIFICATE MODAL
+       ===================================================================== -->
+  <div id="cert-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Course Progress &amp; Certificate</h3>
+        <button id="close-cert-btn" type="button" class="btn btn-ghost btn-sm">&#10005;</button>
+      </div>
+      <div id="cert-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="print-cert-btn" type="button" class="btn btn-primary">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. ADMIN LEARNER INSPECTOR & ADMIN SECURITY MODALS
+       ===================================================================== -->
+  <div id="inspector-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <h3 id="inspector-title">Learner Inspector</h3>
+        <button id="close-inspector-btn" type="button" class="btn btn-ghost btn-sm">&#10005;</button>
+      </div>
+      <div id="inspector-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="admin-sec-modal" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>Update My Admin Credentials</h3>
+        <button id="close-admin-sec-btn" type="button" class="btn btn-ghost btn-sm">&#10005;</button>
+      </div>
+      <form id="admin-sec-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="admin-new-email">Admin Email Address</label>
+            <input id="admin-new-email" class="form-input" type="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-cur-pass">Current Admin Password</label>
+            <input id="admin-cur-pass" class="form-input" type="password" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-new-pass">New Admin Password (leave blank to keep current)</label>
+            <input id="admin-new-pass" class="form-input" type="password" minlength="8" placeholder="Min 8 chars, upper, lower &amp; number" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Save Admin Credentials</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- Frontend Modular Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/sandboxes.js"></script>
+  <script src="js/cheatsheet.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
